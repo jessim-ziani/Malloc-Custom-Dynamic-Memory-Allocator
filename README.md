@@ -2,7 +2,7 @@
 
 > **Privacy Note:** The source code of this project is kept private to comply with EPITA's anti-plagiarism regulations. The code is structured, commented, and available upon request for recruiters during an interview. This repository serves as a technical showcase and provides a testable compiled version of the library.
 
-## 📖 Project Context
+## Project Context
 
 The **Malloc** project is a fundamental pillar of the EPITA engineering curriculum. The objective is to fully recreate the standard dynamic memory management library (`libc`). This project requires a deep understanding of system-level memory management, data alignment, and resource optimization via low-level system calls.
 
@@ -11,7 +11,7 @@ The **Malloc** project is a fundamental pillar of the EPITA engineering curricul
 - Manage memory page allocation directly via the `mmap` system call.
 - Guarantee strict data alignment to maximize CPU performance.
 
-## ✨ Implemented Features
+## Implemented Features
 
 All of the following features were developed in C and are fully operational:
 
@@ -28,7 +28,7 @@ All of the following features were developed in C and are fully operational:
     * Use of `mmap` and `munmap` for memory acquisition and release from the kernel.
     * Dynamic detection of system page size via `sysconf`.
 
-## 🏗️ Technical Architecture
+## Technical Architecture
 
 The allocator is based on a doubly linked list structure managing precise metadata:
 
@@ -36,20 +36,20 @@ The allocator is based on a doubly linked list structure managing precise metada
 2.  **Allocation Strategy (First-Fit):** `malloc` traverses the list of existing blocks to find the first sufficient free space. If no block fits, a new page is requested from the system via `mmap_init`.
 3.  **Alignment Logic:** An `aligner` function calculates the necessary padding so that each returned pointer respects alignment constraints.
 
-## 🧠 Technical Challenges Solved
+## Technical Challenges Solved
 
 * **Fragmentation Reduction:** Implementation of fusion algorithms (`prev` / `next`) in the `free` function to merge free spaces.
 * **Pointer Arithmetic:** Rigorous navigation between control structures and the user memory area to avoid overlaps.
 * **System Efficiency:** Optimization of `mmap` calls by allocating blocks aligned with the system page size.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 * **Language:** C (Standard C99)
 * **Build System:** Makefile
 * **System APIs:** POSIX (`mmap`, `munmap`, `sysconf`)
 * **Testing:** Automated Bash test suite (`testsuite.sh`) validating non-regression.
 
-## 🎯 How to test the project?
+## How to test the project?
 
 A pre-compiled version of the shared library (`libmalloc.so`) is available. You can inject it into any Linux binary to replace the default `libc` allocator.
 
@@ -66,7 +66,7 @@ LD_PRELOAD=./libmalloc.so factor 20 30 40
 LD_PRELOAD=./libmalloc.so cat Makefile
 ```
 
-## 👤 Developer
+## Developer
 
 This project was entirely designed and developed solo as part of the EPITA engineering curriculum.
 
@@ -84,4 +84,4 @@ This project was entirely designed and developed solo as part of the EPITA engin
 </div>
 
 ---
-**🛠️ Technologies:** C, Make, POSIX (mmap), Bash (Tests), Git.
+**Technologies:** C, Make, POSIX (mmap), Bash (Tests), Git.
